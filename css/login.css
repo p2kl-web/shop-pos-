@@ -1,0 +1,83 @@
+/* หน้าเข้าสู่ระบบ — ใช้ได้ทั้งคอมและมือถือ (สีชุดเดียวกับ css/all.css) */
+body.login{
+    height:auto;
+    min-height:100dvh;
+    overflow-y:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px 16px;
+    background-position:center;
+    background-attachment:fixed;
+    color:#1d2143;
+}
+body.login button:hover{ filter:brightness(90%); }
+.loginbox{
+    width:100%;
+    max-width:440px;
+    padding:32px 28px;
+    border-radius:30px;
+    background-color:#FFF2F2;
+    box-shadow:0 8px 30px rgba(0,0,0,.35);
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    text-align:center;
+}
+.loginlogo{
+    width:72px;
+    height:72px;
+    align-self:center;
+}
+.loginbox h1{
+    margin:0;
+    font-size:26px;
+}
+.loginsub{ font-size:18px; margin-bottom:8px; }
+.loginlabel{ text-align:left; font-size:18px; font-weight:700; }
+.passrow{
+    display:flex;
+    gap:8px;
+}
+.passrow input{
+    flex:1;
+    min-width:0;
+    height:58px;
+    padding:0 16px;
+    font-size:22px;
+    background-color:#fff;
+    border:3px solid #2D336B;
+    border-radius:12px;
+    outline:none;
+}
+.passrow input:focus{ box-shadow:0 0 0 3px #A9B5DF; }
+.showpass{
+    flex:0 0 auto;
+    min-width:72px;
+    height:58px;
+    padding:0 12px;
+    border:none;
+    border-radius:12px;
+    background-color:#A9B5DF;
+    color:#1d2143;
+    font-size:17px;
+    font-weight:700;
+}
+.loginerror{
+    padding:10px 12px;
+    border-radius:10px;
+    background-color:rgba(188,1,1,.1);
+    color:rgb(188, 1, 1);
+    font-size:18px;
+    font-weight:700;
+}
+.loginbox .submit{
+    height:62px;
+    margin-top:6px;
+    border:none;
+    border-radius:14px;
+    font-size:24px;
+    font-weight:700;
+}
+.loginbox .submit:disabled{ opacity:.6; }
+.loginnote{ font-size:15px; color:#555; }

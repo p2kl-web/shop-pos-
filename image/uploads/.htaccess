@@ -1,0 +1,17 @@
+# โฟลเดอร์รูปสินค้า: ให้เปิดได้เฉพาะไฟล์รูป ห้ามรันสคริปต์ใดๆ และห้ามแสดงรายชื่อไฟล์
+Options -Indexes -ExecCGI -Includes
+
+<IfModule php_module>
+    php_flag engine off
+</IfModule>
+RemoveHandler .php .phtml .phar .php3 .php4 .php5 .php7 .php8 .pht .cgi .pl .py
+RemoveType .php .phtml .phar .php3 .php4 .php5 .php7 .php8 .pht
+
+Require all denied
+<FilesMatch "(?i)^[^.].*\.(jpe?g|png|gif|webp)$">
+    Require all granted
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

@@ -1,0 +1,393 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@100..900&family=Noto+Serif+Thai:wght@100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body, input, textarea, button,a {
+  font-family: "Noto Serif Thai", serif;
+}
+button{
+    cursor: pointer;
+}
+button:hover{
+    filter: brightness(80%);
+}
+body{
+    background-image: url("../image/background.jpg");
+    font-family: "Noto Serif Thai", serif;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    overflow: hidden;
+}
+::-webkit-scrollbar {
+  width: 10px;              /* ความกว้างของ scrollbar แนวตั้ง */
+  height: 10px;             /* ความสูงของ scrollbar แนวนอน */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;         /* สีปุ่ม */
+  border-radius: 10px;      /* ทำให้โค้งมน */
+}
+
+.main{
+    display: flex;
+    flex-direction: column;
+    width: 98vw;
+    position: fixed;
+    height: 97%;
+    transform: translate(-50%,-50%);
+    top:50%;
+    left: 50%;
+    
+    padding: 3px;
+}
+main .backdrop{
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    transform: translate(-50%,-50%);
+    top:50%;
+    left: 50%;
+    z-index: -1;
+    background-color:#FFF2F2;
+    border-radius: 20px;
+    filter: brightness(98%);
+    opacity: 0.9;
+}
+.subbox{
+    display: inline-flex;
+    scroll-behavior: smooth;
+    margin: 3px 40px;
+    margin-bottom: 30px;
+    gap:2px;
+    overflow-x: auto;
+}
+.popup .subbox {
+    display: flex;
+    flex-wrap: wrap;
+    height: 100px;
+    margin:  0;
+    gap: 10px;
+    overflow-y: auto;
+}
+.subbox >*{
+    flex: 0 0 auto;
+}
+header{
+    margin: 10px 0;
+    height: 90px;
+    position: relative;
+    height: auto;
+}
+.src{
+    background-color: #FFF2F2;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.315);
+    height: 30px;
+    width: 500px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 20fr 1fr;
+    position: absolute;
+    transform: translateY(-50%);
+    top: 50%;
+    right: 20px;
+}
+.src input{
+    
+    background-color: transparent;
+    font-size: 16pt;
+    outline: none;
+    border: none;
+    
+}
+h1{
+    font-size: 37pt;
+}
+h2{
+    font-size: 27pt;
+    text-align: center;
+    margin: 0;
+}
+h1{
+    margin-left: 70px;
+}
+.main .box{
+    width: 100%;
+    padding: 20px;
+    padding-top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    overflow-y: auto;  
+    justify-content: flex-start;
+    max-height: 100%;
+}
+.gbox{
+    width: 100%;
+    flex: 1;
+    padding: 20px;
+    padding-top: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(150px,1fr));
+    gap: 20px;
+    overflow-y: auto;
+    
+}
+
+.catbutton{
+     flex: 0 0 auto;
+    display: inline-block;
+    background-color: #A9B5DF;
+    border-radius: 5px;
+    min-height: 20px;
+    min-width: 50px;
+    padding: 5px 15px;
+    color: #1d2143;
+    font-weight: bolder;
+    width: auto;
+    height: fit-content;
+    border: none;
+    cursor: pointer;
+}
+
+
+.popup .box{
+    max-width: 600px;
+    height: auto;
+    padding: 30px;
+    border-radius: 30px;
+    background-color: #FFF2F2;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+.popup input{
+    background-color: transparent;
+    font-size: 16pt;
+    border-radius: 10px;
+    width: 100%;
+    padding: 2px 20px;
+    border: 3px solid #2D336B;
+}
+.popup .cancel,.popup .submit{
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.popup .cancel{
+    background-color: rgb(188, 1, 1);
+    color: #FFF2F2;
+}
+.cancel{
+    height: 60px;
+    border-radius: 10px;
+    width: 100%;
+    font-size: 20pt;
+
+    background-color: rgb(188, 1, 1);
+    color: #FFF2F2;
+}
+.popup .submit{
+    background-color: #2D336B;
+    color: #FFF2F2;
+}
+.submit{
+    height: 60px;
+    border-radius: 10px;
+    width: 100%;
+    font-size: 20pt;
+    background-color: #2D336B;
+    color: #FFF2F2;
+}
+.nav{
+    position: fixed;
+    z-index: 1;
+    top: 5px;
+    right: 5px;
+    padding: 4px;
+    border: 1px solid black;
+    color: #FFF2F2;
+    background-color: #1d2143;
+    border-radius: 7px;
+    cursor: pointer;
+    opacity: 0.8;
+    display: flex;flex-direction: column;
+    gap: 2px;
+}
+.nav div{
+    width: 10px;
+    height: 2px;
+    background-color: white;
+}
+.nav:hover{
+    opacity: 1;
+}
+.navbt{
+    width: 100px;
+    height: 100px;
+    background-color: #2D336B;
+    color: #FFF2F2;
+    border-radius: 20px;
+    border: 2px solid black;cursor: pointer;
+}
+.popup .imgpop{
+    width: 150px;
+    height: 150px;
+    border-radius: 20px;
+    border: 2px solid black;cursor: pointer;
+}
+
+.popup .imgpop>img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+.popup .selected{
+    border: 5px solid black;
+}
+.selected{
+    border: 5px solid black;
+}
+.card{
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    width: 150px;
+    height: 230px;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.315);
+}
+.hide{
+    display: none;
+}
+.bucketbox{
+    background: none;
+    padding: none;
+    margin-bottom: 20px;
+    border: none;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 24fr 6fr 12fr 1fr;
+    align-items: center;
+}
+.bucketbox a{
+    color: brown;
+    align-self: center;
+    justify-self: center;
+    scale: 1.3;
+    transform: translateX(5px);
+}
+.bucketbox p{
+    
+    font-size: 14pt;
+}
+.bucketbox a:hover{
+    display: inline-block;
+    color: rgb(255, 0, 0);
+    transform: scale(2);
+}
+.checkbox{
+    width: 30px;
+    height: 30px;
+    background-color: transparent;
+    border: 2px solid black;
+    border-radius: 3px;
+}
+.check{
+    background-color: #2D336B;
+    
+    position: relative;
+}
+.check::before{
+    content: "";
+    width: 80%;
+    transform-origin: 0%;
+    transform: rotate(-47deg);
+    height: 4px;
+    background-color: #FFF2F2;
+    position: absolute;
+    bottom: 4px;
+    left: 8px;
+}
+.check::after{
+    content: "";
+    width: 20%;
+    transform-origin: 0%;
+    transform: rotate(-133deg);
+    height: 4px;
+    background-color: #FFF2F2;
+    position: absolute;
+    bottom: 4px;
+    left: 10px;
+}
+#bill{
+    width: 100%;
+}
+#transport,#cash,#bill,#accept{
+    cursor: pointer;
+    user-select: none;
+
+}
+textarea{
+    width: 100%;
+    height: 100px;
+    background-color: transparent;
+    font-size: 16pt;
+    border-radius: 10px;
+    padding: 2px 20px;
+    outline: none;
+    border: 3px solid #2D336B;
+}
+
+select{
+    width: 100%;
+    height: 50px;
+    outline: none;
+    background-color: transparent;
+    font-size: 16pt;
+    border-radius: 10px;
+    padding: 2px 20px;
+    border: 3px solid #2D336B;
+}
+
+/* กล่องข้อความและ Spinner */
+.download-container {
+  text-align: center;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background-color: #3341558b;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+}
+/* วงกลมหมุน (Spinner) */
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #334155; /* สีเส้นวงกลมด้านหลัง */
+  border-top: 6px solid #38bdf8; /* สีเส้นไฮไลท์ที่จะหมุน */
+  border-radius: 50%;
+  animation: spin 1s linear infinite; /* หมุนต่อเนื่อง 1 วินาทีต่อรอบ */
+}
+/* สร้าง Keyframe สำหรับการหมุน */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,36 @@
+<div class="popup" id="filterpop" style="display: none;position: fixed;z-index: 1; background-color: rgba(0, 0, 0, 0.505);width: 100%;height: 100%;">
+    <div class="box" style="gap: 20px;width: 500px;">
+        <header><h2>ตัวกรอง</h2></header>
+        <div style="margin-bottom: 10px;">
+            <span>การชำระ</span>
+            <div id="payment" style="display:flex;height: max-content;width: 100%;max-height: 300px;flex-wrap: wrap;overflow-y: auto;gap: 10px;">
+
+            </div>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <span>รูปแบบ</span>
+            <div id="cash" style="display:flex;height: max-content;width: 100%;max-height: 300px;flex-wrap: wrap;overflow-y: auto;gap: 10px;">
+                <button class="catbutton" fid="1">สด</button>       
+                <button class="catbutton" fid="0">ส่ง</button>           
+            </div>
+        </div>
+        <div style="width: 100%;">
+            <span>ค้างชำระ</span>
+            <div id="accept" style="display:flex;height: max-content;width: 100%;max-height: 300px;flex-wrap: wrap;overflow-y: auto;gap: 10px;">
+                <button class="catbutton" fid="0">ค้างชำระ</button>       
+                <button class="catbutton" fid="1">ชำระแล้ว</button>       
+                <button class="catbutton" fid="2">เคยค้างชำระ</button>
+            </div>
+        </div>
+        <div style="width: 100%;">
+            <span>ค้างชำระ</span>
+            <div id="maihad" style="display:flex;height: max-content;width: 100%;max-height: 300px;flex-wrap: wrap;overflow-y: auto;gap: 10px;">
+                <button class="catbutton" fid="0">ไม่มีหมายเหตุ</button>       
+                <button class="catbutton" fid="1">มีหมายเหตุ</button>       
+            </div>
+        </div>
+        
+        <div style="width: 100%;height: 100%;display: flex;gap:10px;justify-content: space-between;margin-top: 30px;"><button style="width:100%;" class="cancel">ลบทั้งหมด</button></div>
+    
+    </div>
+</div>

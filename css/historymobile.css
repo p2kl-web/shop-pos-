@@ -1,0 +1,121 @@
+/* หน้าประวัติวันนี้ (มือถือ) — ต่อยอดจาก css/salermobile.css และ css/history.css */
+.mobile .main{ padding-bottom:24px; }
+.mobile .mhead h1{ margin-bottom:2px; }
+.hdate{ font-size:16px; color:#555; margin:0 56px 10px 0; }
+
+/* ---------- การ์ดสรุปยอด ---------- */
+.hsum{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    padding:14px 14px 0;
+}
+.hcard{
+    display:flex;
+    flex-direction:column;
+    padding:10px 14px;
+    background-color:#fff;
+    border:2px solid var(--lilac);
+    border-radius:14px;
+    box-shadow:0 2px 6px rgba(0,0,0,.12);
+    line-height:1.3;
+}
+.hcard span{ font-size:15px; color:#555; }
+.hcard b{ font-size:26px; color:var(--navy); word-break:break-all; }
+.hcard small{ font-size:14px; color:#777; }
+.hcard.hpaid{ border-color:green; }
+.hcard.hpaid b{ color:green; }
+.hcard.hunpaid{ border-color:var(--red); }
+.hcard.hunpaid b{ color:var(--red); }
+
+/* ---------- ปุ่มตัวกรอง / รีเฟรช ---------- */
+.htools{
+    display:flex;
+    gap:10px;
+    padding:12px 14px 0;
+}
+.hbtn{
+    flex:1;
+    position:relative;
+    height:52px;
+    border:none;
+    border-radius:14px;
+    background-color:var(--navy);
+    color:var(--pink);
+    font-size:19px;
+    font-weight:700;
+}
+.hbtn.hrefresh{ flex:0 0 auto; padding:0 18px; background-color:var(--lilac); color:var(--navy-dark); }
+.hbtn.spin{ opacity:.6; pointer-events:none; }
+.hbadge{
+    display:inline-block;
+    min-width:26px;
+    margin-left:6px;
+    padding:0 7px;
+    border-radius:13px;
+    background-color:var(--red);
+    color:#fff;
+    font-size:16px;
+    line-height:26px;
+}
+.hupdated{ font-size:13px; color:#777; text-align:right; padding:6px 16px 0; }
+
+/* ---------- รายการ ---------- */
+.mobile .disp{ padding:10px 12px 0; }
+.hitem{ margin-bottom:14px; }
+.hempty{ text-align:center; color:#888; font-size:18px; padding:40px 0; }
+
+.mobile .disp .top{
+    height:auto;
+    flex-wrap:wrap;
+    gap:6px 10px;
+    padding:10px 14px;
+    border-radius:16px;
+    background-color:#fff;
+    cursor:pointer;
+}
+.mobile .disp .top p{ font-size:18px; }
+.mobile .disp .top #date{ color:#555; font-weight:600; }
+.mobile .disp .top #name{
+    order:-1;
+    flex:1 0 100%;
+    margin-left:0 !important;
+    font-size:20px;
+    font-weight:700;
+    word-break:break-word;
+}
+.mobile .disp .top .accept,
+.mobile .disp .top #type{ font-size:15px; padding:2px 10px; cursor:default; }
+.mobile .disp .top #payment{ flex:1; text-align:right; font-size:16px; font-weight:600; color:#555; }
+.mobile .disp .top #price{ font-size:22px; font-weight:700; }
+.mobile .disp .top #more,
+.mobile .disp .top #hide{ height:36px; width:auto !important; padding:0 12px; font-size:15px !important; border-radius:10px !important; }
+.mobile .disp .hitem.open .top{ border-radius:16px 16px 0 0; }
+
+.mobile .disp .bottom{
+    margin-top:0;
+    padding:10px 14px 14px;
+    border-radius:0 0 16px 16px;
+    background-color:#fff;
+    border-top:1px dashed var(--lilac);
+}
+.mobile .disp .bottom h3{ font-size:18px; margin-top:6px; }
+.mobile .disp .bottom #sale{ font-size:24px !important; }
+.mobile .disp #maihad label{ display:block; font-size:17px; padding:4px 0 6px; white-space:pre-wrap; }
+.mobile .disp #productbox{ padding:0 !important; }
+.mobile .disp #productbox > div{ margin-bottom:0 !important; border-bottom:1px solid #eee; }
+.mobile .disp .bucketbox{
+    display:flex !important;
+    flex-wrap:wrap;
+    gap:2px 12px !important;
+    padding:6px 0;
+}
+.mobile .disp .bucketbox p{ font-size:16px; }
+.mobile .disp .bucketbox #name{ flex:1 0 100% !important; font-weight:700; }
+.mobile .disp .bucketbox #count{ display:block; flex:1 !important; text-align:left !important; color:#555; }
+.mobile .disp .bucketbox #price{ color:#555; font-weight:400; }
+.mobile .disp .bucketbox #sumprice{ font-weight:700; color:var(--navy); }
+
+/* ---------- popup ตัวกรอง ---------- */
+.mobile #filterpop .box{ gap:12px !important; }
+.mobile #filterpop .catbutton{ min-height:44px; }

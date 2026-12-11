@@ -1,0 +1,40 @@
+# ความปลอดภัยของเว็บร้าน (สำหรับเปิดให้เครื่องอื่นในวงแลนเข้าผ่าน IP)
+
+# ห้ามแสดงรายชื่อไฟล์ในโฟลเดอร์ และห้ามรัน CGI / SSI
+Options -Indexes -ExecCGI -Includes
+DirectoryIndex index.php index.html
+
+# เปิดให้เข้าถึงได้เฉพาะไฟล์ของหน้าเว็บ ไฟล์อื่น (xlsx, docx, py, bat, ipynb, json, md, sql ...) ได้ 403
+# รวมถึงไฟล์ที่ชื่อขึ้นต้นด้วย . หรือ ~$ (ไฟล์ชั่วคราวของ Office)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)(\.|~) - [F]
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteCond %{REQUEST_FILENAME} !\.(html|php|css|js|png|jpe?g|gif|webp|svg|ico|woff2?)$ [NC]
+    RewriteRule ^ - [F]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
+# ไฟล์ตั้งค่าฐานข้อมูล ห้ามเข้าถึงตรงๆ
+<FilesMatch "(?i)^config(\.example)?\.php$">
+    Require all denied
+</FilesMatch>
+
+# โฟลเดอร์ที่ไม่ใช่ส่วนของเว็บ ทำเหมือนไม่มีอยู่
+RedirectMatch 404 (?i)/(\.[^/]*|graphify-out|sessions|sql)(/|$)
+
+# ไม่แสดง error/warning ของ PHP บนหน้าเว็บ (ยังบันทึกลง log ของ PHP ตามปกติ)
+<IfModule php_module>
+    php_flag display_errors off
+    php_flag display_startup_errors off
+    php_flag expose_php off
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "same-origin"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <script src="js/auth.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/all.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="icon" type="image/png" href="image/history.jpg">
+    <title>ร้านยิ่งเจริญวัสดุภัณฑ์</title>
+</head>
+<body>
+    <main class="main">
+        <div class="backdrop"></div>
+        <header><h1>แดชบอร์ดยอดขาย</h1><div data-include="html/src.html"></div></header>
+
+        <div class="subbox dash-range">
+            <button class="catbutton" data-range="today">วันนี้</button>
+            <button class="catbutton" data-range="7d">7 วันล่าสุด</button>
+            <button class="catbutton" data-range="month">เดือนนี้</button>
+            <button class="catbutton" data-range="lastmonth">เดือนก่อน</button>
+            <button class="catbutton" data-range="year">ปีนี้</button>
+            <button class="catbutton" data-range="all">ทั้งหมด</button>
+            <span class="dash-custom">
+                <input type="date" id="dstart"> – <input type="date" id="dend">
+                <button class="catbutton" data-range="custom">ดู</button>
+            </span>
+            <span id="rangeLabel" class="dash-rangelabel"></span>
+        </div>
+
+        <section class="dash-scroll">
+            <div class="dash-kpis">
+                <div class="dash-card kpi"><span class="kpi-label">ยอดขาย</span><span class="kpi-value" id="kRevenue">-</span><span class="kpi-delta" id="dRevenue"></span></div>
+                <div class="dash-card kpi"><span class="kpi-label">ค้างชำระ</span><span class="kpi-value warn" id="kOutstanding">-</span><span class="kpi-delta muted" id="dOutstanding"></span></div>
+                <div class="dash-card kpi"><span class="kpi-label">จำนวนบิล</span><span class="kpi-value" id="kBills">-</span><span class="kpi-delta" id="dBills"></span></div>
+                <div class="dash-card kpi"><span class="kpi-label">เฉลี่ยต่อบิล</span><span class="kpi-value" id="kAvg">-</span><span class="kpi-delta" id="dAvg"></span></div>
+                <div class="dash-card kpi"><span class="kpi-label">จำนวนชิ้นที่ขาย</span><span class="kpi-value" id="kItems">-</span><span class="kpi-delta muted"></span></div>
+            </div>
+
+            <div class="dash-row two-one">
+                <div class="dash-card">
+                    <h3 class="dash-title" id="trendTitle">แนวโน้มยอดขาย</h3>
+                    <div class="chart-box tall"><canvas id="cTrend"></canvas></div>
+                </div>
+                <div class="dash-card">
+                    <h3 class="dash-title">ช่องทางชำระเงิน</h3>
+                    <div id="paymentList" class="share-list"></div>
+                    <h3 class="dash-title" style="margin-top:18px;">หน้าร้าน / จัดส่ง</h3>
+                    <div id="channelList" class="share-list"></div>
+                </div>
+            </div>
+
+            <!-- หมวดหมู่ขายดี + drill-down -->
+            <div class="dash-card" id="catSection">
+                <div class="dash-head">
+                    <h3 class="dash-title" id="catCrumb">หมวดหมู่ขายดี</h3>
+                    <div class="dash-toggle">
+                        <button class="catbutton selected" data-metric="revenue">ยอดเงิน</button>
+                        <button class="catbutton" data-metric="qty">จำนวนชิ้น</button>
+                    </div>
+                </div>
+
+                <div id="catSummary" class="dash-kpis small" style="display:none;"></div>
+
+                <div class="dash-row one-one">
+                    <div class="chart-box" id="catChartBox"><canvas id="cCat"></canvas></div>
+                    <div class="table-wrap">
+                        <table class="dash-table" id="catTable">
+                            <thead></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="dash-note" id="catNote">* สินค้าที่อยู่หลายหมวดถูกนับเต็มในทุกหมวด ยอดรวมของทุกหมวดจึงอาจมากกว่ายอดขายจริง · ยอดหลังหักส่วนลดของบิลตามสัดส่วนแล้ว · คลิกหมวดเพื่อดูสินค้าในหมวด</p>
+            </div>
+
+            <div class="dash-row one-one">
+                <div class="dash-card">
+                    <h3 class="dash-title">สินค้าขายดี 10 อันดับ</h3>
+                    <div class="table-wrap">
+                        <table class="dash-table" id="topTable">
+                            <thead><tr><th>#</th><th>สินค้า</th><th class="num">ยอดขาย (บาท)</th><th class="num">จำนวน</th><th class="num">บิล</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="dash-card">
+                    <h3 class="dash-title">ช่วงเวลาที่ขายดี</h3>
+                    <div class="chart-box"><canvas id="cHours"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <footer style="font-size: 10pt;padding:3px;text-align: center;">Copyright © 2025-2030 Pongpob</footer>
+    </main>
+    <button class="nav">
+        <div></div>
+        <div></div>
+        <div></div>
+    </button>
+    <div class="download-container">
+        <div class="spinner"></div>
+    </div>
+    <div data-include="html/nav.html"></div>
+    <script src="js/all.js"></script>
+    <script src="js/vendor/chart.umd.min.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

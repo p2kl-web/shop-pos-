@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/auth.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/all.css">
+    <link rel="stylesheet" href="css/history.css">
+    <link rel="icon" type="image/png" href="image/history.jpg">
+    <title>ร้านยิ่งเจริญวัสดุภัณฑ์</title>
+</head>
+<body>
+    <main class="main">
+        <div class="backdrop"></div>
+        <header><h1>สรุปยอด</h1><div data-include="html/src.html"></div></header>
+        <div class="subbox">
+
+            <select id="day" style="width: 400px;padding: 2px;">
+                
+            </select>
+            <select id="month" style="width: 100px;padding: 2px;">
+                <option value="1">ม.ค.</option>
+                <option value="2">ก.พ.</option>
+                <option value="3">มี.ค.</option>
+                <option value="4">เม.ย.</option>
+                <option value="5">พ.ค.</option>
+                <option value="6">มิ.ย.</option>
+                <option value="7">ก.ค.</option>
+                <option value="8">ส.ค.</option>
+                <option value="9">ก.ย.</option>
+                <option value="10">ต.ค.</option>
+                <option value="11">พ.ย.</option>
+                <option value="12">ธ.ค.</option>
+
+            </select>
+            <select id="year" style="width: 100px;padding: 2px;">
+                
+            </select>
+            <select id="timeop" style="width: 100px;padding: 2px;">
+                <option value="0">วัน</option>
+                <option value="1">สัปดาห์</option>
+                <option value="2">เดือน</option>
+                <option value="3">ปี</option>
+                <option value="4" selected>ทั้งหมด</option>
+            </select>
+            <button id="filter" style="width: 70px;background-color: #2D336B;font-size: 12pt;color: #f2f2ff;border: none;border-radius: 5px;">ตัวกรอง</button>
+        </div>
+        <div style="display: inline-flex;align-items: end;gap: 20px;"><h2 id="total" style="text-align: start;padding-left: 40px;">รวม 1000000 บาท </h2><h3 id="noac" style="margin-bottom: 11px;">ค้างชำระ 30 บาท</h3></div>
+
+        <section class="disp" style="flex:1;padding:3px 40px;overflow-y: auto;">
+            
+        </section>
+
+        <footer style="font-size: 10pt;padding:3px;text-align: center;">Copyright © 2025-2030 Pongpob</footer>
+    </main>
+    <button class="nav">
+        <div></div>
+        <div></div>
+        <div></div>
+    </button>
+    <div class="download-container">
+        <div class="spinner"></div>
+    </div>
+    <div data-include="html/nav.html"></div>
+    <div data-include="html/hisfilter.html"></div>
+    <script src="js/all.js"></script>
+    <script src="js/his.js"></script>
+
+
+
+</body>
+</html>

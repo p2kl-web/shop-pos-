@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <script src="js/auth.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2D336B">
+    <link rel="stylesheet" href="css/all.css">
+    <link rel="stylesheet" href="css/history.css">
+    <link rel="stylesheet" href="css/salermobile.css">
+    <link rel="stylesheet" href="css/historymobile.css">
+    <link rel="icon" type="image/png" href="image/history.jpg">
+    <title>ประวัติวันนี้ (มือถือ) - ร้านยิ่งเจริญวัสดุภัณฑ์</title>
+</head>
+<body class="mobile" data-page="history">
+    <!-- หน้าดูประวัติการขายของวันนี้ (ดูอย่างเดียว ไม่มีแก้ไข/ลบ) -->
+    <main class="main">
+        <div class="backdrop"></div>
+        <header class="mhead">
+            <h1>ประวัติวันนี้</h1>
+            <p class="hdate" id="hdate"></p>
+            <div data-include="html/src.html"></div>
+        </header>
+
+        <div class="hsum">
+            <div class="hcard hpaid"><span>รวมชำระแล้ว</span><b id="total">0</b><small>บาท</small></div>
+            <div class="hcard hunpaid"><span>ค้างชำระ</span><b id="noac">0</b><small>บาท</small></div>
+            <div class="hcard"><span>จำนวนบิล</span><b id="hcount">0</b><small id="hcountall">จาก 0 บิล</small></div>
+            <div class="hcard"><span>สด / ส่ง</span><b id="hcashtrans">0 / 0</b><small>บิล</small></div>
+        </div>
+
+        <div class="htools">
+            <button class="hbtn" id="filter" type="button">ตัวกรอง <span class="hbadge" id="filbadge" style="display: none;">0</span></button>
+            <button class="hbtn hrefresh" id="refresh" type="button">↻ รีเฟรช</button>
+        </div>
+        <p class="hupdated" id="hupdated"></p>
+
+        <section class="disp">
+        </section>
+        <p class="hempty" id="hempty" style="display: none;"></p>
+
+        <footer class="mfoot">Copyright © 2025-2030 Pongpob</footer>
+    </main>
+
+    <button class="nav">
+        <div></div>
+        <div></div>
+        <div></div>
+    </button>
+    <div data-include="html/navmobile.html"></div>
+    <div data-include="html/hisfilter.html"></div>
+
+    <div class="download-container">
+        <div class="spinner"></div>
+        <p>กำลังโหลด...</p>
+    </div>
+    <div class="mtoast" id="mtoast"></div>
+
+    <script src="js/all.js"></script>
+    <script src="js/navmobile.js"></script>
+    <script src="js/historymobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+.top{
+    width: 100%;
+    display: inline-flex;
+    height: 60px;
+    border-radius: 20px;
+    box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.4);
+    background-color: #f2f2ff;
+    padding: 5px 10px;
+    align-items: center;
+    gap: 10px;
+}
+.top p{
+    font-size: 20pt;
+    font-weight: 600;
+}
+.top #type{
+    font-size: 14pt;
+    padding: 3px 10px;
+    color: white;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+.top .cash{
+    background-color: #2D336B;
+}
+.top .trans{
+    background-color: rgb(16, 16, 176);
+
+}
+.top #payment{
+    flex:1;
+    text-align: end;
+}
+.top .accept{
+    background-color: green;
+    font-size: 14pt;
+    padding: 3px 10px;
+    color: white;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+.top .acceptafter{
+    background-color: purple;
+    font-size: 14pt;
+    padding: 3px 10px;
+    color: white;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+.top .noaccept{
+    background-color: red;
+    font-size: 14pt;
+    padding: 3px 10px;
+    color: white;
+    border: 1px solid black;
+    border-radius: 5px;
+
+}
+.bottom{
+    width: 100%;
+    margin-top: 15px;
+    border-radius: 20px;
+    box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.4);
+    background-color: #f2f2ff;
+    padding: 10px 30px;
+    gap: 10px;
+}

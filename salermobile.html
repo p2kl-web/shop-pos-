@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <script src="js/auth.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2D336B">
+    <link rel="stylesheet" href="css/all.css">
+    <link rel="stylesheet" href="css/salermobile.css">
+    <link rel="icon" type="image/png" href="image/saleIcon.png">
+    <title>ขายสินค้า (มือถือ) - ร้านยิ่งเจริญวัสดุภัณฑ์</title>
+</head>
+<body class="mobile" data-page="sale">
+    <!-- หน้าเลือกสินค้า (ใช้ class/id ชุดเดียวกับ index.php เพื่อให้ js/saler.js ทำงานได้เหมือนเดิม) -->
+    <main class="main">
+        <div class="backdrop"></div>
+        <header class="mhead">
+            <h1>ขายสินค้า</h1>
+            <div data-include="html/src.html"></div>
+        </header>
+        <div class="subbox">
+            <button class="catbutton" id="clear" style="background-color: rgb(188, 1, 1);color: #FFF2F2;"><p>เคลียร์</p></button>
+            <button class="catbutton" onclick="document.querySelector(`.catpop`).style.display = ''" id="catall" style="background-color: rgb(1, 17, 188);color: #FFF2F2;"><p>ดูทั้งหมด</p></button>
+        </div>
+        <div class="gbox">
+        </div>
+        <footer class="mfoot">Copyright © 2025-2030 Pongpob</footer>
+    </main>
+
+    <!-- แถบตะกร้าล่างจอ -->
+    <button class="cartbar" id="cartbar" type="button">
+        <span class="cartbar-icon">🛒</span>
+        <span class="cartbar-text"><span id="mcount">ตะกร้าว่าง</span><span id="mtotal"></span></span>
+        <span class="cartbar-go">ดูตะกร้า ›</span>
+    </button>
+
+    <!-- แผงตะกร้า (เต็มจอ) -->
+    <div class="cartpanel" id="cartpanel">
+        <div class="cartpanel-head">
+            <button class="mback" id="mback" type="button">‹ เลือกสินค้าต่อ</button>
+            <h2>ตะกร้า</h2>
+        </div>
+        <section class="listbox">
+        </section>
+
+        <div class="mrow mtotal-row"><span>รวม</span><b id="total">0</b><span>บาท</span></div>
+        <div class="mrow"><span>ขายราคา</span><input id="real-sale" type="number" inputmode="decimal" value="0"><span>บาท</span></div>
+        <div class="mrow"><span>รับเงิน</span><input id="cash-sale" type="number" inputmode="decimal" value="0"><span>บาท</span></div>
+        <div class="mrow mcharge-row"><span>ทอน</span><b id="charge">0</b><span>บาท</span></div>
+
+        <div class="mopts">
+            <div id="cash" class="mopt"><div data-include="html/checkbox.html"></div><span>สด</span></div>
+            <div id="transport" class="mopt"><div data-include="html/checkbox.html"></div><span>ส่ง</span></div>
+            <div id="bill" class="mopt"><div data-include="html/checkbox.html"></div><span>ใบเสร็จ</span></div>
+            <div id="accept" class="mopt"><div data-include="html/checkbox.html"></div><span>ชำระเรียบร้อย</span></div>
+        </div>
+
+        <label class="mlabel" for="payment">วิธีชำระเงิน</label>
+        <select id="payment">
+        </select>
+
+        <button class="submit" type="button">ขาย</button>
+        <button class="cancel" id="mclear" type="button">ล้างตะกร้า</button>
+    </div>
+
+    <button class="nav">
+        <div></div>
+        <div></div>
+        <div></div>
+    </button>
+    <div data-include="html/navmobile.html"></div>
+    <div data-include="html/allcatpop.html"></div>
+
+    <!-- กำลังบันทึก -->
+    <div class="download-container" id="msaving">
+        <div class="spinner"></div>
+        <p>กำลังบันทึก กรุณารอสักครู่...</p>
+    </div>
+    <!-- ข้อความแจ้งเตือนสั้น -->
+    <div class="mtoast" id="mtoast"></div>
+
+    <script src="js/all.js"></script>
+    <script src="js/saler.js"></script>
+    <script src="js/salermobile.js"></script>
+    <script src="js/navmobile.js"></script>
+</body>
+</html>

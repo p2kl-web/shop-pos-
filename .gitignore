@@ -1,0 +1,28 @@
+# Local database credentials (copy php/config.example.php)
+php/config.php
+
+# Runtime sessions / login lock files
+sessions/*
+!sessions/.htaccess
+
+# Uploaded product images (only demo images and the placeholder are tracked)
+image/uploads/*
+!image/uploads/.htaccess
+!image/uploads/null.jpg
+!image/uploads/demo/
+
+# Business data and office temp files - never commit
+*.xlsx
+*.xls
+*.csv
+~$*
+*.bak
+*.log
+
+# Editor / tooling
+.vscode/
+.claude/
+.idea/
+graphify-out/
+__pycache__/
+node_modules/

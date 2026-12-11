@@ -1,0 +1,12 @@
+<div class="popup" style="position: fixed;z-index: 1; background-color: rgba(0, 0, 0, 0.505);width: 100%;height: 100%;">
+    <div class="box" style="width: 600px;height: 70%;display: flex;flex-direction: column;">
+        <header><h2>รูปภาพ</h2></header>
+        <div class="gbox"  >
+            <input type="file" style="display: none;" id="fileInput" accept="image/*">
+            <button class="imgpop" id="no" onclick="document.querySelector('#fileInput').click()"><img src="image/uploadicon.png" alt="img" srcset=""></button>
+            
+
+        </div>
+        <div style="display: flex;gap:10px;justify-content: space-between;margin-top: 30px;"><button style="width:50%;" class="cancel">ยกเลิก</button><button style="width: 50%;" class="submit">บันทึก</button></div>
+    </div>
+</div>
